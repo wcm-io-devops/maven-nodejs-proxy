@@ -14,6 +14,8 @@ jobs:
     name: Smoke test runnable jar (Java ${{ matrix.java }})
 
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
     strategy:
       matrix:
         java: [21, 25]
