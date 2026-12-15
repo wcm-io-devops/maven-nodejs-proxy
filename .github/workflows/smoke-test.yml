@@ -2,6 +2,12 @@
 
 name: Smoke Test
 
+# Cancel superseded builds of pull requests (e.g. after Renovate rebases).
+# Builds of other refs (e.g. develop) are queued instead, so every commit gets a complete build.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 on:
   push:
     branches:
@@ -23,18 +29,15 @@ jobs:
         distribution: [temurin]
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - name: Set up JDK ${{ matrix.java }}
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
-        with:
-          distribution: ${{ matrix.distribution }}
-          java-version: ${{ matrix.java }}
-          cache: maven
-
       - name: Build fat jar
-        run: mvn --batch-mode --no-transfer-progress --settings .maven-settings.xml clean package -DskipTests
+        uses: wcm-io-devops/github-action-maven-build@v1
+        with:
+          java-version: ${{ matrix.java }}
+          java-distribution: ${{ matrix.distribution }}
+          maven-executable: ./mvnw
+          maven-goals: clean package
+          maven-additional-args: |
+            -DskipTests
 
       - name: Smoke test the built jar
         run: |
