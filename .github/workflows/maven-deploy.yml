@@ -22,5 +22,6 @@ jobs:
         uses: wcm-io-devops/github-action-maven-deploy@v1
         with:
           java-version: 21
+          maven-executable: ./mvnw
           sonatype-username: ${{ secrets.SONATYPE_USERNAME }}
           sonatype-password: ${{ secrets.SONATYPE_PASSWORD }}
