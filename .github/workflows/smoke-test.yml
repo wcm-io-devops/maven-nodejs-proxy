@@ -30,7 +30,7 @@ jobs:
 
     steps:
       - name: Build fat jar
-        uses: wcm-io-devops/github-action-maven-build@v1
+        uses: wcm-io-devops/github-action-maven-build@e6e03f6a7cba4ae380deacd3eb42d981fccd0000 # v1
         with:
           java-version: ${{ matrix.java }}
           java-distribution: ${{ matrix.distribution }}
